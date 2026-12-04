@@ -1,20 +1,42 @@
 {
   "name": "wacli",
   "version": "1.0.0",
-  "description": "Chat with your WhatsApp contacts from the terminal",
+  "description": "Chat with your WhatsApp contacts from the terminal: QR login, photos, GIFs, clipboard paste and inline image previews",
+  "keywords": [
+    "whatsapp",
+    "cli",
+    "tui",
+    "terminal",
+    "chat",
+    "baileys",
+    "sixel"
+  ],
+  "homepage": "https://github.com/bhanu-mantri/wacli#readme",
+  "bugs": {
+    "url": "https://github.com/bhanu-mantri/wacli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhanu-mantri/wacli.git"
+  },
+  "license": "ISC",
+  "author": "bhanu-mantri",
   "type": "module",
   "bin": {
     "wacli": "bin/wacli.js"
   },
+  "files": [
+    "bin",
+    "src"
+  ],
   "scripts": {
     "start": "node bin/wacli.js"
   },
-  "license": "ISC",
   "engines": {
     "node": ">=22.9"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "@whiskeysockets/baileys": "7.0.0-rc14",
     "pino": "^10.4.0",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
