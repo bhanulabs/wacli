@@ -10,9 +10,9 @@ import { detectGraphics } from '../src/sixel.js';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
-const USAGE = `watui ${pkg.version} - chat with your WhatsApp contacts from the terminal
+const USAGE = `wacli ${pkg.version} - chat with your WhatsApp contacts from the terminal
 
-Usage: watui [options]
+Usage: wacli [options]
 
   --pair <number>      log in with an 8-character code instead of scanning a QR
                        (your number with country code, e.g. 919876543210)
@@ -23,7 +23,7 @@ Usage: watui [options]
   -v, --version        show the version
 
 Data (login session, messages) is kept in ${HOME}
-Set WATUI_HOME to use another folder, e.g. for a second account.
+Set WACLI_HOME to use another folder, e.g. for a second account.
 `;
 
 // ---------------- arguments ----------------
@@ -49,7 +49,7 @@ function fail(msg) {
   process.exit(1);
 }
 
-if (!process.stdin.isTTY || !process.stdout.isTTY) fail('watui needs an interactive terminal.');
+if (!process.stdin.isTTY || !process.stdout.isTTY) fail('wacli needs an interactive terminal.');
 
 // ---------------- app ----------------
 const write = (s) => process.stdout.write(s);
@@ -76,12 +76,12 @@ wa.wa.on('qr', async (qr) => {
   app.stop();
   const code = await QRCode.toString(qr, { type: 'terminal', small: true });
   clearScreen();
-  write('\n  watui: link your WhatsApp\n\n');
+  write('\n  wacli: link your WhatsApp\n\n');
   write('  1. Open WhatsApp on your phone\n');
   write('  2. Settings (iPhone) or ⋮ menu (Android) → Linked devices → Link a device\n');
   write('  3. Point the phone at this QR code\n\n');
   write(code.replace(/^/gm, '  ') + '\n');
-  write('  The code refreshes every ~20 seconds. Can\'t scan it? Run: watui --pair <your number>\n');
+  write('  The code refreshes every ~20 seconds. Can\'t scan it? Run: wacli --pair <your number>\n');
   if (wa.state.lastError) write(`\n  ${wa.state.lastError}\n`);
   write('  Ctrl+C to quit\n');
 });
@@ -89,7 +89,7 @@ wa.wa.on('qr', async (qr) => {
 wa.wa.on('pairing-code', (code) => {
   app.stop();
   clearScreen();
-  write('\n  watui: link your WhatsApp with a code\n\n');
+  write('\n  wacli: link your WhatsApp with a code\n\n');
   write('  1. Open WhatsApp on your phone\n');
   write('  2. Settings (iPhone) or ⋮ menu (Android) → Linked devices → Link a device\n');
   write('  3. Tap "Link with phone number instead" and enter:\n\n');
@@ -114,7 +114,7 @@ process.on('uncaughtException', (err) => {
   logger.fatal({ err }, 'crash');
   app.stop();
   store.flush();
-  process.stderr.write(`watui crashed: ${err.stack || err}\nDetails are in ${LOG_FILE}\n`);
+  process.stderr.write(`wacli crashed: ${err.stack || err}\nDetails are in ${LOG_FILE}\n`);
   process.exit(1);
 });
 process.on('exit', () => app.stop());

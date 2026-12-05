@@ -1,4 +1,4 @@
-# watui
+# wacli
 
 Chat with your WhatsApp contacts from the terminal. It logs in as a **linked device** (like WhatsApp Web)
 by scanning a QR code, using [Baileys](https://github.com/WhiskeySockets/Baileys).
@@ -10,35 +10,35 @@ by scanning a QR code, using [Baileys](https://github.com/WhiskeySockets/Baileys
 Node.js 22.9 or newer.
 
 ```bash
-npm install -g watui
-watui
+npm install -g @bhanumantri/wacli
+wacli
 ```
 
-Or try it without installing: `npx watui`.
+Or try it without installing: `npx @bhanumantri/wacli`.
 
 From source:
 
 ```bash
-git clone https://github.com/bhanu-mantri/watui.git
-cd watui
+git clone https://github.com/bhanu-mantri/wacli.git
+cd wacli
 npm install
-npm start            # or: npm link, to get the watui command
+npm start            # or: npm link, to get the wacli command
 ```
 
 ## Logging in
 
-1. Run `watui`. A QR code appears in the terminal.
+1. Run `wacli`. A QR code appears in the terminal.
 2. On your phone: WhatsApp → **Settings** (iPhone) or **⋮** (Android) → **Linked devices** → **Link a device**, and scan it.
 3. The chat screen opens. Your recent chats are synced from the phone over the first minute or so.
 
 The session is saved, so later runs log straight in. If the QR doesn't scan well in your terminal
-(small window, odd font), use `watui --pair 919876543210` (your own number) and enter the code it shows under
+(small window, odd font), use `wacli --pair 919876543210` (your own number) and enter the code it shows under
 **Link with phone number instead** on the phone.
 
 ## Screen
 
 ```
- watui  ● Me +91…                                     F1 help · Tab switch · Ctrl+C quit
+ wacli  ● Me +91…                                     F1 help · Tab switch · Ctrl+C quit
  Chats (4)                    │ Alice Kumar  +919876543210  typing…
 ──────────────────────────────│──────────────────────────────────────────────────────
 ▌ Alice Kumar        11:10 am │                         Today
@@ -74,7 +74,7 @@ country code (e.g. `919876543210`) and press Enter on **+ New chat with …** to
 
 ## Sending photos and files
 
-With a chat open, drag files from Explorer (or Finder) onto the watui window, the same way you drop images into Claude Code.
+With a chat open, drag files from Explorer (or Finder) onto the wacli window, the same way you drop images into Claude Code.
 They appear above the message box:
 
 ```
@@ -96,13 +96,13 @@ How they're sent:
 | mp3, m4a, aac, ogg, opus, amr | audio (a caption goes as a separate message) |
 | anything else, including gif, mov and heic | document, with its file name (2 GB max) |
 
-The terminal only gives watui the file's path, so a dropped file has to be on this computer.
+The terminal only gives wacli the file's path, so a dropped file has to be on this computer.
 
 ### Pasting screenshots, GIFs and copied files
 
 In a chat, press the paste key to attach what's on the clipboard:
 
-| | Paste key | How watui reads the clipboard |
+| | Paste key | How wacli reads the clipboard |
 |---|---|---|
 | Windows | **Alt+V** | PowerShell (built in) |
 | macOS | **Ctrl+V** | osascript (built in) |
@@ -116,7 +116,7 @@ What you can paste:
 - **A GIF from GIPHY:** on Windows, press **Win + .**, open the GIF tab and pick one. Nothing appears in the terminal
   (Windows puts the GIF on the clipboard), so then press **Alt+V**. On any OS, "Copy image" on a GIPHY GIF in a browser,
   or a copied GIPHY link, works too. It's sent as a real WhatsApp GIF that loops on the phone:
-  WhatsApp GIFs are short MP4 videos, and GIPHY has an MP4 of every GIF, so watui downloads that.
+  WhatsApp GIFs are short MP4 videos, and GIPHY has an MP4 of every GIF, so wacli downloads that.
 
 Why different keys? Windows Terminal keeps Ctrl+V for its own text paste, and with only an image on the clipboard
 nothing reaches the app (Claude Code uses Alt+V on Windows for the same reason). Mac and Linux terminals paste with
@@ -124,12 +124,12 @@ Cmd+V / Ctrl+Shift+V and pass Ctrl+V through to the app, and Option+V on a Mac t
 if your terminal lets them through.
 
 Then add a caption if you like and press Enter, as with dropped files. Downloaded GIFs and pasted images are kept
-in `~/.watui/tmp` only until they're sent or removed.
+in `~/.wacli/tmp` only until they're sent or removed.
 A `.gif` file from elsewhere is still sent as a document, because turning it into a WhatsApp GIF would need ffmpeg.
 
 ## Receiving photos
 
-Photos sent to you download automatically to `~/.watui/media`. In the chat each one gets a number:
+Photos sent to you download automatically to `~/.wacli/media`. In the chat each one gets a number:
 
 ```
  📷 Photo #3: the menu
@@ -137,14 +137,14 @@ Photos sent to you download automatically to `~/.watui/media`. In the chat each 
 ```
 
 - **Previews in the chat:** in a terminal that can show images (Windows Terminal 1.22+, WezTerm, foot, mlterm…),
-  downloaded photos appear right in the conversation, above their caption, up to 12 lines tall. watui asks the
+  downloaded photos appear right in the conversation, above their caption, up to 12 lines tall. wacli asks the
   terminal at startup whether it supports this (sixel graphics), so other terminals simply show the text line.
-  Turn previews off with `--no-images` or `WATUI_IMAGES=0`. Force them on with `WATUI_IMAGES=1`, e.g. if your terminal supports sixel
+  Turn previews off with `--no-images` or `WACLI_IMAGES=0`. Force them on with `WACLI_IMAGES=1`, e.g. if your terminal supports sixel
   but doesn't say so.
 - **Ctrl+O** opens the latest photo in this chat in your normal image viewer (Photos on Windows).
 - **`/open 3`** opens photo #3.
 - Photos from the history synced at login aren't downloaded up front: `/open` downloads them when you ask.
-  WhatsApp only keeps media on its servers for a while, so watui asks the sender's phone to upload it again if needed.
+  WhatsApp only keeps media on its servers for a while, so wacli asks the sender's phone to upload it again if needed.
   Very old ones may no longer be available.
 - If a download fails, the line says so, and `/open` tries again.
 - Photos you send are saved there too.
@@ -157,7 +157,7 @@ Photos sent to you download automatically to `~/.watui/media`. In the chat each 
 |---|---|
 | `/new 919876543210` | start a chat with a number |
 | `/open 3` | open photo #3 of this chat (Ctrl+O: the latest) |
-| `/name Mom` | name this chat (only inside watui; `/name` alone removes it) |
+| `/name Mom` | name this chat (only inside wacli; `/name` alone removes it) |
 | `/logout` | unlink this device from your phone and delete the saved session and chats |
 | `/quit` | exit |
 | `//text` | send a message that starts with `/` |
@@ -171,7 +171,7 @@ Photos sent to you download automatically to `~/.watui/media`. In the chat each 
 --no-images          don't show photo previews in the chat
 ```
 
-By default watui behaves like WhatsApp Web: you show as online while it runs, the other person sees "typing…"
+By default wacli behaves like WhatsApp Web: you show as online while it runs, the other person sees "typing…"
 while you write, and opening a chat marks it read.
 Note that while a linked device is online, WhatsApp may not push notifications to your phone.
 
@@ -181,7 +181,7 @@ Note that while a linked device is online, WhatsApp may not push notifications t
 - Text messages are sent and shown in full. You can send photos, videos, audio and files by dropping them in.
   Received photos are downloaded (see above). Videos, voice notes, stickers and documents show as a label with
   their caption (e.g. `🎥 Video: the beach`) and aren't downloaded.
-- History: what your phone sends at link time (recent chats), plus everything while watui runs. Up to 500
+- History: what your phone sends at link time (recent chats), plus everything while wacli runs. Up to 500
   messages per chat are kept.
 - Reactions, edits and deletes aren't shown.
 - Names come from your phone's address book when WhatsApp shares it, otherwise the person's own WhatsApp name.
@@ -189,19 +189,19 @@ Note that while a linked device is online, WhatsApp may not push notifications t
 
 ## Files
 
-Everything is in `~/.watui` (set `WATUI_HOME` to use another folder, e.g. for a second account):
+Everything is in `~/.wacli` (set `WACLI_HOME` to use another folder, e.g. for a second account):
 
 ```
 auth/        login session. Anyone with this folder can use your WhatsApp: keep it private
 store.json   chats, messages and names
 media/       downloaded photos (keep private)
-watui.log    errors and connection logs (LOG_LEVEL=debug for more)
+wacli.log    errors and connection logs (LOG_LEVEL=debug for more)
 ```
 
 Code:
 
 ```
-bin/watui.js     entry point: options, QR / pairing screens, start and quit
+bin/wacli.js     entry point: options, QR / pairing screens, start and quit
 src/whatsapp.js  Baileys connection, reconnects, message parsing, send, read receipts, presence
 src/store.js     chats, messages, contact names, hidden-number merging, saving
 src/tui.js       the full-screen interface: layout, keys, rendering
@@ -214,9 +214,9 @@ src/config.js    paths and logging
 ## Troubleshooting
 
 - **Garbled lines or misaligned emoji:** use Windows Terminal (not the old console) or another modern terminal. Resize the window to redraw.
-- **No photo previews:** run with `LOG_LEVEL=info` and look for the `terminal graphics` line in `~/.watui/watui.log`. It shows
-  what the terminal answered. If `sixel` is false but your terminal supports it, start with `WATUI_IMAGES=1`.
-  If previews overlap the text below them, your terminal is drawing at a different size than it reports. Please [open an issue](https://github.com/bhanu-mantri/watui/issues), or use `--no-images`.
+- **No photo previews:** run with `LOG_LEVEL=info` and look for the `terminal graphics` line in `~/.wacli/wacli.log`. It shows
+  what the terminal answered. If `sixel` is false but your terminal supports it, start with `WACLI_IMAGES=1`.
+  If previews overlap the text below them, your terminal is drawing at a different size than it reports. Please [open an issue](https://github.com/bhanu-mantri/wacli/issues), or use `--no-images`.
 - **QR too big:** make the window taller or the font smaller, or use `--pair`.
-- **"Reconnecting…" that never ends:** quit, delete `~/.watui/auth`, start again and re-link.
-- **Logged out on the phone:** watui notices, clears the session and shows a new QR.
+- **"Reconnecting…" that never ends:** quit, delete `~/.wacli/auth`, start again and re-link.
+- **Logged out on the phone:** wacli notices, clears the session and shows a new QR.

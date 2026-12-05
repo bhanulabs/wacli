@@ -27,7 +27,7 @@ const paint = (style, text) => (style ? style + text + S.reset : text);
 
 const TICKS = { 0: ['✗', S.red], 1: ['🕓', S.gray], 2: ['✓', S.gray], 3: ['✓✓', S.gray], 4: ['✓✓', S.blue], 5: ['✓✓', S.blue] };
 
-// Windows Terminal keeps Ctrl+V for its own text paste, so watui uses Alt+V there (like Claude Code).
+// Windows Terminal keeps Ctrl+V for its own text paste, so wacli uses Alt+V there (like Claude Code).
 // Mac and Linux terminals paste with Cmd+V / Ctrl+Shift+V and pass Ctrl+V through, and Option+V on a Mac types "√".
 const PASTE_KEY = process.platform === 'win32' ? 'Alt+V' : 'Ctrl+V';
 
@@ -53,9 +53,9 @@ const HELP = [
   ['Commands', '(type in the message box)'],
   ['/new <number>', 'start a chat, e.g. /new 919876543210'],
   ['/open <n>', 'open photo #n of this chat (downloads it if needed)'],
-  ['/name <name>', 'give this chat a name (only in watui); /name alone removes it'],
+  ['/name <name>', 'give this chat a name (only in wacli); /name alone removes it'],
   ['/logout', 'unlink this device from your phone'],
-  ['/quit', 'exit watui'],
+  ['/quit', 'exit wacli'],
   ['//text', 'send a message that starts with /'],
 ];
 
@@ -274,7 +274,7 @@ export class App {
     if (name === 'f1') { this.help = true; return; }
 
     // Paste an image, a GIF or copied files from the clipboard. Both keys work everywhere;
-    // PASTE_KEY is the one that reaches watui on this platform.
+    // PASTE_KEY is the one that reaches wacli on this platform.
     if ((key.meta || key.ctrl) && name === 'v') return void this.pasteFromClipboard();
     if (key.ctrl && name === 'o') return void this.openPhoto(); // the latest photo in this chat
     if (key.ctrl && (name === 'n' || name === 'p')) return this.cycleChat(name === 'n' ? 1 : -1);
@@ -661,7 +661,7 @@ export class App {
     if (cursor) buf += `\x1b[${cursor.r};${cursor.c}H\x1b[?25h`;
     buf += '\x1b[?2026l';
     const unread = store.totalUnread();
-    const title = unread ? `(${unread}) watui` : 'watui';
+    const title = unread ? `(${unread}) wacli` : 'wacli';
     if (title !== this.lastTitle) { buf += `\x1b]0;${title}\x07`; this.lastTitle = title; }
     this.out.write(buf);
   }
@@ -675,7 +675,7 @@ export class App {
       if (this.sync != null) status += `  · syncing history ${Math.round(this.sync)}%`;
     } else if (st.status === 'qr' || st.status === 'logged_out') status = '○ Logged out';
     else status = '○ Reconnecting…';
-    const left = ` watui  ${status}`;
+    const left = ` wacli  ${status}`;
     const right = this.flashMsg ? '' : L.cols < 80 ? 'F1 help · Esc back ' : 'F1 help · Tab switch · Ctrl+C quit ';
     const rightW = width(right);
     put(1, 1, paint(S.bar, fit(left, L.cols - rightW, { ellipsis: true }) + right));
@@ -846,7 +846,7 @@ export class App {
     if (!this.chat) {
       const lines = [
         '',
-        paint(S.bold, 'Welcome to watui'),
+        paint(S.bold, 'Welcome to wacli'),
         '',
         'Pick a chat on the left with ↑/↓ and Enter,',
         'or type a phone number with country code to start one.',

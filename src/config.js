@@ -4,11 +4,11 @@ import path from 'node:path';
 import util from 'node:util';
 import pino from 'pino';
 
-/** Everything watui keeps (session, messages, log) lives here. Override with WATUI_HOME. */
-export const HOME = path.resolve(process.env.WATUI_HOME || path.join(os.homedir(), '.watui'));
+/** Everything wacli keeps (session, messages, log) lives here. Override with WACLI_HOME. */
+export const HOME = path.resolve(process.env.WACLI_HOME || path.join(os.homedir(), '.wacli'));
 export const AUTH_DIR = path.join(HOME, 'auth');
 export const STORE_FILE = path.join(HOME, 'store.json');
-export const LOG_FILE = path.join(HOME, 'watui.log');
+export const LOG_FILE = path.join(HOME, 'wacli.log');
 export const MEDIA_DIR = path.join(HOME, 'media'); // downloaded photos
 
 fs.mkdirSync(HOME, { recursive: true });
