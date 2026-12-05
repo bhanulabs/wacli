@@ -11,13 +11,13 @@
     "baileys",
     "sixel"
   ],
-  "homepage": "https://github.com/bhanu-mantri/wacli#readme",
+  "homepage": "https://github.com/bhanulabs/wacli#readme",
   "bugs": {
-    "url": "https://github.com/bhanu-mantri/wacli/issues"
+    "url": "https://github.com/bhanulabs/wacli/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bhanu-mantri/wacli.git"
+    "url": "git+https://github.com/bhanulabs/wacli.git"
   },
   "license": "ISC",
   "author": "bhanu-mantri",

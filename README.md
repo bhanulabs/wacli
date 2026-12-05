@@ -19,7 +19,7 @@ Or try it without installing: `npx @bhanulabs/wacli`.
 From source:
 
 ```bash
-git clone https://github.com/bhanu-mantri/wacli.git
+git clone https://github.com/bhanulabs/wacli.git
 cd wacli
 npm install
 npm start            # or: npm link, to get the wacli command
@@ -232,7 +232,7 @@ src/config.js    paths and logging
 - **Garbled lines or misaligned emoji:** use Windows Terminal (not the old console) or another modern terminal. Resize the window to redraw.
 - **No photo previews:** run with `LOG_LEVEL=info` and look for the `terminal graphics` line in `~/.wacli/wacli.log`. It shows
   what the terminal answered. If `sixel` is false but your terminal supports it, start with `WACLI_IMAGES=1`.
-  If previews overlap the text below them, your terminal is drawing at a different size than it reports. Please [open an issue](https://github.com/bhanu-mantri/wacli/issues), or use `--no-images`.
+  If previews overlap the text below them, your terminal is drawing at a different size than it reports. Please [open an issue](https://github.com/bhanulabs/wacli/issues), or use `--no-images`.
 - **QR too big:** make the window taller or the font smaller, or use `--pair`.
 - **"Reconnecting…" that never ends:** quit, delete `~/.wacli/auth`, start again and re-link.
 - **Logged out on the phone:** wacli notices, clears the session and shows a new QR.
