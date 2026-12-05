@@ -12,7 +12,7 @@ export const graphics = { sixel: false, cellW: 10, cellH: 20 };
 
 /** Asks the terminal what it can do. Call before anything else reads stdin. */
 export function detectGraphics({ enabled = true } = {}) {
-  const env = process.env.WACLI_IMAGES;
+  const env = process.env.WATUI_IMAGES;
   if (!enabled || env === '0' || !process.stdin.isTTY || !process.stdout.isTTY) return Promise.resolve();
   return new Promise((resolve) => {
     const { stdin, stdout } = process;

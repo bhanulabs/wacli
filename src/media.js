@@ -135,7 +135,7 @@ if ($d) {
   }
   if ($d.GetDataPresent('Bitmap')) {
     $img = [System.Windows.Forms.Clipboard]::GetImage()
-    if ($img) { $img.Save($env:WACLI_CLIP_OUT, [System.Drawing.Imaging.ImageFormat]::Png); $r.image = $env:WACLI_CLIP_OUT }
+    if ($img) { $img.Save($env:WATUI_CLIP_OUT, [System.Drawing.Imaging.ImageFormat]::Png); $r.image = $env:WATUI_CLIP_OUT }
   }
   if ($d.GetDataPresent('Text')) { $r.text = [string]$d.GetData('Text') }
 }
@@ -165,7 +165,7 @@ async function readWindowsClipboard() {
   let stdout;
   try {
     stdout = await clipboardSystem.run('powershell.exe', ['-NoProfile', '-NonInteractive', '-STA', '-Command', CLIPBOARD_PS],
-      { env: { ...clipboardSystem.env, WACLI_CLIP_OUT: out } });
+      { env: { ...clipboardSystem.env, WATUI_CLIP_OUT: out } });
   } catch (err) {
     throw new Error(`Couldn't read the clipboard: ${err.message}`);
   }

@@ -1,5 +1,5 @@
 {
-  "name": "wacli",
+  "name": "watui",
   "version": "1.0.0",
   "description": "Chat with your WhatsApp contacts from the terminal: QR login, photos, GIFs, clipboard paste and inline image previews",
   "keywords": [
@@ -11,26 +11,26 @@
     "baileys",
     "sixel"
   ],
-  "homepage": "https://github.com/bhanu-mantri/wacli#readme",
+  "homepage": "https://github.com/bhanu-mantri/watui#readme",
   "bugs": {
-    "url": "https://github.com/bhanu-mantri/wacli/issues"
+    "url": "https://github.com/bhanu-mantri/watui/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bhanu-mantri/wacli.git"
+    "url": "git+https://github.com/bhanu-mantri/watui.git"
   },
   "license": "ISC",
   "author": "bhanu-mantri",
   "type": "module",
   "bin": {
-    "wacli": "bin/wacli.js"
+    "watui": "bin/watui.js"
   },
   "files": [
     "bin",
     "src"
   ],
   "scripts": {
-    "start": "node bin/wacli.js"
+    "start": "node bin/watui.js"
   },
   "engines": {
     "node": ">=22.9"

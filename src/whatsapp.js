@@ -40,7 +40,7 @@ export const wa = new EventEmitter();
 export const options = {
   pairNumber: null,   // digits; use a pairing code instead of the QR
   readReceipts: true, // send blue ticks when you open a chat
-  online: true,       // show as online while wacli runs (needed to see "typing…")
+  online: true,       // show as online while watui runs (needed to see "typing…")
 };
 
 export const state = { status: 'starting', me: null, lastError: null };
@@ -72,7 +72,7 @@ export async function start() {
     auth,
     version,
     logger,
-    browser: Browsers.windows('wacli'),
+    browser: Browsers.windows('watui'),
     markOnlineOnConnect: false,
     syncFullHistory: false,
   });
@@ -349,7 +349,7 @@ function savePhoto(entry, buffer) {
 
 const downloads = new Map(); // message id -> promise
 
-/** Downloads a photo into ~/.wacli/media. Safe to call twice; resolves to the file path. */
+/** Downloads a photo into ~/.watui/media. Safe to call twice; resolves to the file path. */
 export function downloadPhoto(entry) {
   const p = entry.photo;
   if (!p) return Promise.reject(new UserError('That message has no photo'));

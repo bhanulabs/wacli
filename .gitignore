@@ -1,6 +1,6 @@
 node_modules/
 
-# wacli keeps its data in ~/.wacli, but never commit it if it ends up here (e.g. WACLI_HOME=.)
+# watui keeps its data in ~/.watui, but never commit it if it ends up here (e.g. WATUI_HOME=.)
 auth/
 media/
 tmp/
