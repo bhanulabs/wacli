@@ -162,6 +162,22 @@ Photos sent to you download automatically to `~/.wacli/media`. In the chat each 
 | `/quit` | exit |
 | `//text` | send a message that starts with `/` |
 
+## Sending a message from the command line
+
+Send one message without opening the chat screen, e.g. from a script:
+
+```
+wacli --to +919876543210 --msg "On my way"
+echo "Build finished" | wacli --to +919876543210
+```
+
+It uses the session you linked by running `wacli` on its own, so link your phone that way first.
+It connects, sends, prints `Sent to +919876543210` and exits with code 0. If the number isn't on WhatsApp,
+you aren't linked, or it can't connect within a minute, it prints why and exits with code 1.
+It doesn't show you as "online", and the message appears in the chat the next time you open wacli.
+Don't run it while wacli is open in another window: both would use the same login, and WhatsApp allows only one
+connection per linked device.
+
 ## Options
 
 ```
