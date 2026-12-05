@@ -1,5 +1,5 @@
 {
-  "name": "@bhanumantri/wacli",
+  "name": "@bhanulabs/wacli",
   "version": "1.0.0",
   "description": "Chat with your WhatsApp contacts from the terminal: QR login, photos, GIFs, clipboard paste and inline image previews",
   "keywords": [

@@ -10,11 +10,11 @@ by scanning a QR code, using [Baileys](https://github.com/WhiskeySockets/Baileys
 Node.js 22.9 or newer.
 
 ```bash
-npm install -g @bhanumantri/wacli
+npm install -g @bhanulabs/wacli
 wacli
 ```
 
-Or try it without installing: `npx @bhanumantri/wacli`.
+Or try it without installing: `npx @bhanulabs/wacli`.
 
 From source:
 
